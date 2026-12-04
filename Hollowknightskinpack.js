@@ -580,8 +580,7 @@ Object.keys(UPGRADE_RENAMES).forEach((uName) => {
 const upg = Game.Upgrades[uName];
 if (upg && upg.dname !== UPGRADE_RENAMES[uName][0]) {
 upg.dname = UPGRADE_RENAMES[uName][0];
-upg.ddesc = UPGRADE_RENAMES[uName][1] + '
-' + upg.ddesc;
+upg.ddesc = UPGRADE_RENAMES[uName][1] + ' ' + upg.ddesc;
 }
 });
 Object.values(Game.Upgrades).forEach((upg) => {
