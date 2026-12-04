@@ -95,79 +95,167 @@
     c.fillStyle = g; c.beginPath(); c.arc(128, 128, 124, 0, Math.PI * 2); c.fill();
   });
 
-  const urls = {
-    'perfectCookie.png': KNIGHT,
-    'goldCookie.png': ZOTE,
-    'wrinkler.png': moss(false),
-    'shinyWrinkler.png': moss(true),
-    'winterWrinkler.png': moss(false),
-    'cursor.png': NAIL,
-    'cookieShadow.png': VOID,
-    'bgBlue.jpg': CROSSROADS,
-    'bgBW.jpg': CROSSROADS,
-    'cookieShine.png': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='
+  // --- Hollow Knight Procedural Web Audio SFX ---
+  let audioCtx = null;
+  const getCtx = () => {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
   };
 
-  const sImg = new Image();
-  sImg.src = SOUL;
+  const playNailSlash = (vol) => {
+    const ctx = getCtx(), now = ctx.currentTime;
+    const pitchMod = 0.92 + Math.random() * 0.16;
 
-  const applySkin = () => {
-    if (!Game || !Game.Loader || !Game.Loader.assets) return;
+    // Air whoosh (filtered white noise)
+    const buf = ctx.createBuffer(1, ctx.sampleRate * 0.11, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+    const noise = ctx.createBufferSource();
+    noise.buffer = buf;
 
-    Object.keys(urls).forEach((k) => {
-      const asset = Game.Loader.assets[k];
-      if (asset && asset.src !== urls[k]) {
-        asset.onload = () => {
-          if (k.startsWith('bg') && Game.DrawBackground) Game.DrawBackground();
-        };
-        asset.src = urls[k];
-      }
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(2200 * pitchMod, now);
+    filter.frequency.exponentialRampToValueAtTime(550 * pitchMod, now + 0.1);
+    filter.Q.value = 1.8;
+
+    const nGain = ctx.createGain();
+    nGain.gain.setValueAtTime(0.45 * vol, now);
+    nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+
+    noise.connect(filter); filter.connect(nGain); nGain.connect(ctx.destination);
+    noise.start(now);
+
+    // Metallic nail ring
+    const osc = ctx.createOscillator();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(980 * pitchMod, now);
+    osc.frequency.exponentialRampToValueAtTime(320 * pitchMod, now + 0.08);
+    const oGain = ctx.createGain();
+    oGain.gain.setValueAtTime(0.22 * vol, now);
+    oGain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+    osc.connect(oGain); oGain.connect(ctx.destination);
+    osc.start(now); osc.stop(now + 0.085);
+  };
+
+  const playGeoChime = (vol) => {
+    const ctx = getCtx(), now = ctx.currentTime;
+    [1318.5, 1975.5].forEach((freq, idx) => {
+      const t = now + idx * 0.055;
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.35 * vol, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(t); osc.stop(t + 0.36);
     });
-
-    if (!document.getElementById('hkCustomCSS')) {
-      const st = document.createElement('style');
-      st.id = 'hkCustomCSS';
-      st.textContent = `
-        .shimmer { background-image: url("${ZOTE}") !important; background-size: contain !important; background-repeat: no-repeat !important; background-position: center !important; }
-        #backgroundLeftCanvas, #backgroundCanvas, #game { background-image: url("${CROSSROADS}") !important; background-repeat: repeat !important; }
-        #milk { filter: hue-rotate(175deg) brightness(1.3) saturate(1.3) !important; }
-      `;
-      document.head.appendChild(st);
-    }
-
-    if (Game.particlesDraw && !Game.particlesDraw._hkHooked) {
-      Game.particlesDraw = function(z) {
-        const ctx = Game.LeftBackground; ctx.fillStyle = '#e0f2fe'; ctx.font = '20px Merriweather'; ctx.textAlign = 'center'; ctx.save();
-        for (let i = 0; i < Game.particlesN; i++) {
-          const me = Game.particles[i];
-          if (me.z == z && me.life != -1) {
-            ctx.globalAlpha = Math.pow(1 - (me.life / (Game.fps * me.dur)), 0.5);
-            if (me.text) ctx.fillText(me.text, me.x, me.y);
-            else { ctx.translate(me.x, me.y); ctx.rotate((me.r / 360) * Math.PI * 2); const s = 44 * me.size; ctx.drawImage(sImg, -s / 2, -s / 2, s, s); ctx.rotate(-(me.r / 360) * Math.PI * 2); ctx.translate(-me.x, -me.y); }
-          }
-        }
-        ctx.restore();
-      };
-      Game.particlesDraw._hkHooked = true;
-    }
   };
 
-  const modObj = {
-    init: function() {
-      applySkin();
-      setInterval(applySkin, 1000);
-      Game.Notify('Hallownest Skin Pack Active', 'Custom Knight, Zote & Crossroads loaded!', [16, 5]);
-    }
+  const playSoulFocus = (vol) => {
+    const ctx = getCtx(), now = ctx.currentTime;
+    [440, 659.25].forEach((freq) => {
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.15, now + 0.18);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.2 * vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.21);
+    });
   };
 
-  if (typeof Game !== 'undefined' && Game.ready) {
-    Game.registerMod('hallownestSkinPack', modObj);
-  } else {
-    const wait = setInterval(() => {
-      if (typeof Game !== 'undefined' && Game.ready) {
-        clearInterval(wait);
-        Game.registerMod('hallownestSkinPack', modObj);
-      }
-    }, 250);
-  }
+  const hookSounds = () => {
+    if (typeof PlaySound === 'function' && !PlaySound._hkHooked) {
+      const origPlaySound = PlaySound;
+      window.PlaySound = function(url, vol, pitchVar) {
+        const masterVol = (Game.volume / 100) * (vol !== undefined ? vol : 1);
+if (masterVol > 0) {
+if (url.includes('clickb')) {
+playNailSlash(masterVol);
+return;
+}
+if (url.includes('shimmerClick')) {
+playGeoChime(masterVol);
+return;
+}
+if (url.includes('buy') || url.includes('upgrade')) {
+playSoulFocus(masterVol);
+return;
+}
+}
+return origPlaySound.apply(this, arguments);
+};
+window.PlaySound._hkHooked = true;
+}
+};
+const urls = {
+'perfectCookie.png': KNIGHT,
+'goldCookie.png': ZOTE,
+'wrinkler.png': moss(false),
+'shinyWrinkler.png': moss(true),
+'winterWrinkler.png': moss(false),
+'cursor.png': NAIL,
+'cookieShadow.png': VOID,
+'bgBlue.jpg': CROSSROADS,
+'bgBW.jpg': CROSSROADS,
+'cookieShine.png': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='
+};
+const sImg = new Image();
+sImg.src = SOUL;
+const applySkin = () => {
+if (!Game || !Game.Loader || !Game.Loader.assets) return;
+hookSounds();
+Object.keys(urls).forEach((k) => {
+const asset = Game.Loader.assets[k];
+if (asset && asset.src !== urls[k]) {
+asset.onload = () => {
+if (k.startsWith('bg') && Game.DrawBackground) Game.DrawBackground();
+};
+asset.src = urls[k];
+}
+});
+if (!document.getElementById('hkCustomCSS')) {
+const st = document.createElement('style');
+st.id = 'hkCustomCSS';
+st.textContent = .shimmer { background-image: url("${ZOTE}") !important; background-size: contain !important; background-repeat: no-repeat !important; background-position: center !important; } #backgroundLeftCanvas, #backgroundCanvas, #game { background-image: url("${CROSSROADS}") !important; background-repeat: repeat !important; } #milk { filter: hue-rotate(175deg) brightness(1.3) saturate(1.3) !important; };
+document.head.appendChild(st);
+}
+if (Game.particlesDraw && !Game.particlesDraw._hkHooked) {
+Game.particlesDraw = function(z) {
+const ctx = Game.LeftBackground; ctx.fillStyle = '#e0f2fe'; ctx.font = '20px Merriweather'; ctx.textAlign = 'center'; ctx.save();
+for (let i = 0; i < Game.particlesN; i++) {
+const me = Game.particles[i];
+if (me.z == z && me.life != -1) {
+ctx.globalAlpha = Math.pow(1 - (me.life / (Game.fps * me.dur)), 0.5);
+if (me.text) ctx.fillText(me.text, me.x, me.y);
+else { ctx.translate(me.x, me.y); ctx.rotate((me.r / 360) * Math.PI * 2); const s = 44 * me.size; ctx.drawImage(sImg, -s / 2, -s / 2, s, s); ctx.rotate(-(me.r / 360) * Math.PI * 2); ctx.translate(-me.x, -me.y); }
+}
+}
+ctx.restore();
+};
+Game.particlesDraw._hkHooked = true;
+}
+};
+const modObj = {
+init: function() {
+applySkin();
+setInterval(applySkin, 1000);
+Game.Notify('Hallownest Skin Pack Active', 'Visuals & Hollow Knight SFX loaded!', [16, 5]);
+}
+};
+if (typeof Game !== 'undefined' && Game.ready) {
+Game.registerMod('hallownestSkinPack', modObj);
+} else {
+const wait = setInterval(() => {
+if (typeof Game !== 'undefined' && Game.ready) {
+clearInterval(wait);
+Game.registerMod('hallownestSkinPack', modObj);
+}
+}, 250);
+}
 })();
