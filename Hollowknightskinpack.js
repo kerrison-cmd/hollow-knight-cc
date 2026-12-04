@@ -344,7 +344,7 @@ applySkin();
 setInterval(applySkin, 1000);
 if (Game.BuildStore) Game.BuildStore();
 if (Game.RebuildUpgrades) Game.RebuildUpgrades();
-Game.Notify('Hallownest Skin Pack v3.7', 'Buildings, Icons, Lore & SFX loaded!', [16, 5]);
+Game.Notify('Hallownest Skin Pack v3.8', 'Buildings, Icons, Lore & SFX loaded!', [16, 5]);
 }
 };
 if (typeof Game !== 'undefined' && Game.ready) {
