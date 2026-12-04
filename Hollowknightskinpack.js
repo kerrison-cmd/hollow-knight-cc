@@ -107,58 +107,58 @@
   });
 
   const ICONS = {
-    "Cursor": icon('#334155', '#0f172a', (c) => { c.fillStyle = '#f1f5f9'; c.strokeStyle = '#020617'; c.lineWidth = 2; c.beginPath(); c.moveTo(46, 10); c.lineTo(24, 42); c.lineTo(18, 36); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#64748b'; c.beginPath(); c.moveTo(14, 34); c.lineTo(28, 48); c.lineTo(25, 51); c.lineTo(11, 37); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#475569'; c.beginPath(); c.moveTo(18, 44); c.lineTo(11, 51); c.lineTo(14, 54); c.lineTo(21, 47); c.closePath(); c.fill(); c.stroke(); }),
-    "Grandma": icon('#1e293b', '#090d16', (c) => { c.fillStyle = '#475569'; c.strokeStyle = '#020617'; c.lineWidth = 2; c.beginPath(); c.moveTo(16, 56); c.quadraticCurveTo(32, 34, 48, 56); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#f8fafc'; c.beginPath(); c.moveTo(22, 36); c.quadraticCurveTo(18, 16, 26, 12); c.lineTo(28, 22); c.lineTo(36, 22); c.lineTo(38, 12); c.quadraticCurveTo(46, 16, 42, 36); c.quadraticCurveTo(32, 42, 22, 36); c.fill(); c.stroke(); c.fillStyle = '#020617'; c.beginPath(); c.ellipse(27, 30, 3, 4, 0, 0, Math.PI * 2); c.fill(); c.beginPath(); c.ellipse(37, 30, 3, 4, 0, 0, Math.PI * 2); c.fill(); }),
-    "Farm": icon('#14532d', '#052e16', (c) => { c.strokeStyle = '#4ade80'; c.lineWidth = 3; c.beginPath(); c.moveTo(32, 54); c.quadraticCurveTo(26, 36, 32, 20); c.stroke(); c.fillStyle = '#86efac'; c.beginPath(); c.ellipse(22, 40, 8, 4, -0.4, 0, Math.PI * 2); c.fill(); c.beginPath(); c.ellipse(42, 34, 8, 4, 0.4, 0, Math.PI * 2); c.fill(); c.fillStyle = '#f8fafc'; c.strokeStyle = '#bbf7d0'; c.lineWidth = 1.5; for (let i = 0; i < 5; i++) { const a = (i * Math.PI * 2) / 5 - Math.PI / 2; c.beginPath(); c.ellipse(32 + Math.cos(a) * 8, 18 + Math.sin(a) * 8, 5, 3, a, 0, Math.PI * 2); c.fill(); c.stroke(); } c.fillStyle = '#fef08a'; c.beginPath(); c.arc(32, 18, 3.5, 0, Math.PI * 2); c.fill(); }),
-    "Mine": icon('#701a75', '#2e1065', (c) => { const dc = (x, y, w, h, ang, col) => { c.save(); c.translate(x, y); c.rotate(ang); c.fillStyle = col; c.strokeStyle = '#fdf4ff'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, -h); c.lineTo(w, -h * 0.3); c.lineTo(w * 0.7, 0); c.lineTo(-w * 0.7, 0); c.lineTo(-w, -h * 0.3); c.closePath(); c.fill(); c.stroke(); c.restore(); }; dc(22, 52, 7, 28, -0.25, '#e879f9'); dc(42, 52, 7, 30, 0.25, '#d946ef'); dc(32, 54, 9, 38, 0, '#f5d0fe'); }),
-"Factory": icon('#1e3a8a', '#0f172a', (c) => { c.strokeStyle = '#7dd3fc'; c.lineWidth = 2.5; c.strokeRect(18, 14, 28, 36); const g = c.createRadialGradient(32, 32, 2, 32, 32, 14); g.addColorStop(0, '#fff'); g.addColorStop(0.6, '#38bdf8'); g.addColorStop(1, 'rgba(56,189,248,0)'); c.fillStyle = g; c.beginPath(); c.arc(32, 32, 14, 0, Math.PI * 2); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(32, 32, 6, 0, Math.PI * 2); c.fill(); }),
-"Bank": icon('#78350f', '#271300', (c) => { const geo = (x, y, s) => { c.fillStyle = '#e2e8f0'; c.strokeStyle = '#0f172a'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y - s); c.lineTo(x + s * 0.8, y); c.lineTo(x, y + s); c.lineTo(x - s * 0.8, y); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#38bdf8'; c.beginPath(); c.arc(x, y, s * 0.25, 0, Math.PI * 2); c.fill(); }; geo(22, 38, 12); geo(42, 38, 12); geo(32, 24, 15); }),
-"Temple": icon('#18181b', '#000000', (c) => { c.fillStyle = '#09090b'; c.strokeStyle = '#e4e4e7'; c.lineWidth = 2.5; c.beginPath(); c.arc(32, 34, 14, 0, Math.PI * 2); c.fill(); c.stroke(); c.beginPath(); c.moveTo(22, 24); c.quadraticCurveTo(14, 12, 26, 10); c.stroke(); c.beginPath(); c.moveTo(42, 24); c.quadraticCurveTo(50, 12, 38, 10); c.stroke(); c.fillStyle = '#fff'; c.beginPath(); c.ellipse(27, 34, 2.5, 4, 0, 0, Math.PI * 2); c.fill(); c.beginPath(); c.ellipse(37, 34, 2.5, 4, 0, 0, Math.PI * 2); c.fill(); }),
-"Wizard tower": icon('#312e81', '#0f172a', (c) => { c.strokeStyle = '#e0f2fe'; c.lineWidth = 3; c.beginPath(); for (let t = 0; t < 18; t += 0.3) { const r = t * 1.1; const x = 32 + Math.cos(t) * r, y = 32 + Math.sin(t) * r; if (t === 0) c.moveTo(x, y); else c.lineTo(x, y); } c.stroke(); }),
-"Shipment": icon('#3f2e21', '#1c140d', (c) => { c.fillStyle = '#d97706'; c.strokeStyle = '#fef3c7'; c.lineWidth = 2; c.beginPath(); c.moveTo(20, 44); c.quadraticCurveTo(20, 18, 32, 18); c.quadraticCurveTo(44, 18, 44, 44); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#fef08a'; c.beginPath(); c.arc(32, 46, 4, 0, Math.PI * 2); c.fill(); }),
-"Alchemy lab": icon('#a16207', '#422006', (c) => { c.fillStyle = '#facc15'; c.strokeStyle = '#713f12'; c.lineWidth = 2; const hex = (cx, cy, r) => { c.beginPath(); for (let i = 0; i < 6; i++) { const a = (Math.PI / 3) * i; const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a); if (i === 0) c.moveTo(x, y); else c.lineTo(x, y); } c.closePath(); c.fill(); c.stroke(); }; hex(25, 25, 10); hex(40, 25, 10); hex(32, 38, 10); }),
-"Portal": icon('#831843', '#3b0764', (c) => { c.strokeStyle = '#f472b6'; c.lineWidth = 3; c.beginPath(); c.arc(32, 32, 16, 0, Math.PI * 2); c.stroke(); c.strokeStyle = '#fbcfe8'; c.lineWidth = 1.5; c.beginPath(); c.arc(32, 32, 10, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(32, 10); c.lineTo(32, 54); c.moveTo(10, 32); c.lineTo(54, 32); c.stroke(); }),
-"Time machine": icon('#e2e8f0', '#64748b', (c) => { c.fillStyle = '#ffffff'; c.strokeStyle = '#0f172a'; c.lineWidth = 2; c.beginPath(); c.moveTo(16, 48); c.lineTo(14, 16); c.lineTo(24, 30); c.lineTo(32, 12); c.lineTo(40, 30); c.lineTo(50, 16); c.lineTo(48, 48); c.closePath(); c.fill(); c.stroke(); }),
-"Antimatter condenser": icon('#09090b', '#18181b', (c) => { c.strokeStyle = '#fff'; c.lineWidth = 2; for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4; c.beginPath(); c.moveTo(32, 32); c.lineTo(32 + Math.cos(a) * 22, 32 + Math.sin(a) * 22); c.stroke(); } c.fillStyle = '#000'; c.beginPath(); c.arc(32, 32, 10, 0, Math.PI * 2); c.fill(); c.stroke(); }),
-"Prism": icon('#f59e0b', '#78350f', (c) => { c.fillStyle = '#fef9c3'; for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6; c.beginPath(); c.moveTo(32, 32); c.lineTo(32 + Math.cos(a - 0.1) * 24, 32 + Math.sin(a - 0.1) * 24); c.lineTo(32 + Math.cos(a + 0.1) * 24, 32 + Math.sin(a + 0.1) * 24); c.closePath(); c.fill(); } c.fillStyle = '#fff'; c.beginPath(); c.arc(32, 32, 9, 0, Math.PI * 2); c.fill(); }),
-"Chancemaker": icon('#991b1b', '#450a0a', (c) => { c.fillStyle = '#ef4444'; c.strokeStyle = '#fecaca'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(32, 10); c.quadraticCurveTo(48, 28, 40, 48); c.quadraticCurveTo(32, 54, 24, 48); c.quadraticCurveTo(16, 28, 32, 10); c.fill(); c.stroke(); c.fillStyle = '#fef2f2'; c.beginPath(); c.ellipse(27, 36, 2, 4, 0, 0, Math.PI * 2); c.fill(); c.beginPath(); c.ellipse(37, 36, 2, 4, 0, 0, Math.PI * 2); c.fill(); }),
-"Fractal engine": icon('#475569', '#0f172a', (c) => { c.fillStyle = '#cbd5e1'; c.strokeStyle = '#020617'; c.lineWidth = 1.5; c.beginPath(); for (let i = 0; i < 16; i++) { const a = (i * Math.PI * 2) / 16; const r = i % 2 === 0 ? 22 : 14; const x = 32 + Math.cos(a) * r, y = 32 + Math.sin(a) * r; if (i === 0) c.moveTo(x, y); else c.lineTo(x, y); } c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#0f172a'; c.beginPath(); c.arc(32, 32, 5, 0, Math.PI * 2); c.fill(); }),
-"Javascript console": icon('#cbd5e1', '#334155', (c) => { c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.moveTo(20, 14); c.lineTo(24, 38); c.lineTo(32, 50); c.lineTo(40, 38); c.lineTo(44, 14); c.stroke(); c.beginPath(); c.moveTo(24, 26); c.lineTo(32, 34); c.lineTo(40, 26); c.stroke(); }),
-"Idleverse": icon('#ca8a04', '#422006', (c) => { c.strokeStyle = '#fef08a'; c.lineWidth = 3; c.beginPath(); c.moveTo(22, 14); c.lineTo(22, 34); c.quadraticCurveTo(22, 42, 32, 42); c.quadraticCurveTo(42, 42, 42, 34); c.lineTo(42, 14); c.stroke(); c.beginPath(); c.moveTo(32, 42); c.lineTo(32, 54); c.stroke(); }),
-"Cortex baker": icon('#0284c7', '#0c4a6e', (c) => { c.fillStyle = '#f8fafc'; c.strokeStyle = '#0f172a'; c.lineWidth = 2; c.beginPath(); c.moveTo(12, 32); c.quadraticCurveTo(32, 14, 52, 32); c.quadraticCurveTo(32, 50, 12, 32); c.fill(); c.stroke(); c.fillStyle = '#020617'; c.beginPath(); c.ellipse(32, 32, 4, 10, 0, 0, Math.PI * 2); c.fill(); }),
-"You": icon('#f8fafc', '#1e293b', (c) => { c.fillStyle = '#fff'; c.strokeStyle = '#020617'; c.lineWidth = 2; c.beginPath(); c.moveTo(22, 38); c.quadraticCurveTo(18, 16, 26, 10); c.lineTo(28, 22); c.lineTo(36, 22); c.lineTo(38, 10); c.quadraticCurveTo(46, 16, 42, 38); c.quadraticCurveTo(32, 48, 22, 38); c.fill(); c.stroke(); c.fillStyle = '#020617'; c.beginPath(); c.ellipse(27, 32, 3, 4.5, -0.1, 0, Math.PI * 2); c.fill(); c.beginPath(); c.ellipse(37, 32, 3, 4.5, 0.1, 0, Math.PI * 2); c.fill(); })
+    'Cursor': icon('#334155', '#0f172a', (c) => { c.fillStyle = '#f1f5f9'; c.strokeStyle = '#020617'; c.lineWidth = 2; c.beginPath(); c.moveTo(46, 10); c.lineTo(24, 42); c.lineTo(18, 36); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#64748b'; c.beginPath(); c.moveTo(14, 34); c.lineTo(28, 48); c.lineTo(25, 51); c.lineTo(11, 37); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#475569'; c.beginPath(); c.moveTo(18, 44); c.lineTo(11, 51); c.lineTo(14, 54); c.lineTo(21, 47); c.closePath(); c.fill(); c.stroke(); }),
+    'Grandma': icon('#1e293b', '#090d16', (c) => { c.fillStyle = '#475569'; c.strokeStyle = '#020617'; c.lineWidth = 2; c.beginPath(); c.moveTo(16, 56); c.quadraticCurveTo(32, 34, 48, 56); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#f8fafc'; c.beginPath(); c.moveTo(22, 36); c.quadraticCurveTo(18, 16, 26, 12); c.lineTo(28, 22); c.lineTo(36, 22); c.lineTo(38, 12); c.quadraticCurveTo(46, 16, 42, 36); c.quadraticCurveTo(32, 42, 22, 36); c.fill(); c.stroke(); c.fillStyle = '#020617'; c.beginPath(); c.ellipse(27, 30, 3, 4, 0, 0, Math.PI * 2); c.fill(); c.beginPath(); c.ellipse(37, 30, 3, 4, 0, 0, Math.PI * 2); c.fill(); }),
+    'Farm': icon('#14532d', '#052e16', (c) => { c.strokeStyle = '#4ade80'; c.lineWidth = 3; c.beginPath(); c.moveTo(32, 54); c.quadraticCurveTo(26, 36, 32, 20); c.stroke(); c.fillStyle = '#86efac'; c.beginPath(); c.ellipse(22, 40, 8, 4, -0.4, 0, Math.PI * 2); c.fill(); c.beginPath(); c.ellipse(42, 34, 8, 4, 0.4, 0, Math.PI * 2); c.fill(); c.fillStyle = '#f8fafc'; c.strokeStyle = '#bbf7d0'; c.lineWidth = 1.5; for (let i = 0; i < 5; i++) { const a = (i * Math.PI * 2) / 5 - Math.PI / 2; c.beginPath(); c.ellipse(32 + Math.cos(a) * 8, 18 + Math.sin(a) * 8, 5, 3, a, 0, Math.PI * 2); c.fill(); c.stroke(); } c.fillStyle = '#fef08a'; c.beginPath(); c.arc(32, 18, 3.5, 0, Math.PI * 2); c.fill(); }),
+    'Mine': icon('#701a75', '#2e1065', (c) => { const dc = (x, y, w, h, ang, col) => { c.save(); c.translate(x, y); c.rotate(ang); c.fillStyle = col; c.strokeStyle = '#fdf4ff'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, -h); c.lineTo(w, -h * 0.3); c.lineTo(w * 0.7, 0); c.lineTo(-w * 0.7, 0); c.lineTo(-w, -h * 0.3); c.closePath(); c.fill(); c.stroke(); c.restore(); }; dc(22, 52, 7, 28, -0.25, '#e879f9'); dc(42, 52, 7, 30, 0.25, '#d946ef'); dc(32, 54, 9, 38, 0, '#f5d0fe'); }),
+'Factory': icon('#1e3a8a', '#0f172a', (c) => { c.strokeStyle = '#7dd3fc'; c.lineWidth = 2.5; c.strokeRect(18, 14, 28, 36); const g = c.createRadialGradient(32, 32, 2, 32, 32, 14); g.addColorStop(0, '#fff'); g.addColorStop(0.6, '#38bdf8'); g.addColorStop(1, 'rgba(56,189,248,0)'); c.fillStyle = g; c.beginPath(); c.arc(32, 32, 14, 0, Math.PI * 2); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(32, 32, 6, 0, Math.PI * 2); c.fill(); }),
+'Bank': icon('#78350f', '#271300', (c) => { const geo = (x, y, s) => { c.fillStyle = '#e2e8f0'; c.strokeStyle = '#0f172a'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y - s); c.lineTo(x + s * 0.8, y); c.lineTo(x, y + s); c.lineTo(x - s * 0.8, y); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#38bdf8'; c.beginPath(); c.arc(x, y, s * 0.25, 0, Math.PI * 2); c.fill(); }; geo(22, 38, 12); geo(42, 38, 12); geo(32, 24, 15); }),
+'Temple': icon('#18181b', '#000000', (c) => { c.fillStyle = '#09090b'; c.strokeStyle = '#e4e4e7'; c.lineWidth = 2.5; c.beginPath(); c.arc(32, 34, 14, 0, Math.PI * 2); c.fill(); c.stroke(); c.beginPath(); c.moveTo(22, 24); c.quadraticCurveTo(14, 12, 26, 10); c.stroke(); c.beginPath(); c.moveTo(42, 24); c.quadraticCurveTo(50, 12, 38, 10); c.stroke(); c.fillStyle = '#fff'; c.beginPath(); c.ellipse(27, 34, 2.5, 4, 0, 0, Math.PI * 2); c.fill(); c.beginPath(); c.ellipse(37, 34, 2.5, 4, 0, 0, Math.PI * 2); c.fill(); }),
+'Wizard tower': icon('#312e81', '#0f172a', (c) => { c.strokeStyle = '#e0f2fe'; c.lineWidth = 3; c.beginPath(); for (let t = 0; t < 18; t += 0.3) { const r = t * 1.1; const x = 32 + Math.cos(t) * r, y = 32 + Math.sin(t) * r; if (t === 0) c.moveTo(x, y); else c.lineTo(x, y); } c.stroke(); }),
+'Shipment': icon('#3f2e21', '#1c140d', (c) => { c.fillStyle = '#d97706'; c.strokeStyle = '#fef3c7'; c.lineWidth = 2; c.beginPath(); c.moveTo(20, 44); c.quadraticCurveTo(20, 18, 32, 18); c.quadraticCurveTo(44, 18, 44, 44); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#fef08a'; c.beginPath(); c.arc(32, 46, 4, 0, Math.PI * 2); c.fill(); }),
+'Alchemy lab': icon('#a16207', '#422006', (c) => { c.fillStyle = '#facc15'; c.strokeStyle = '#713f12'; c.lineWidth = 2; const hex = (cx, cy, r) => { c.beginPath(); for (let i = 0; i < 6; i++) { const a = (Math.PI / 3) * i; const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a); if (i === 0) c.moveTo(x, y); else c.lineTo(x, y); } c.closePath(); c.fill(); c.stroke(); }; hex(25, 25, 10); hex(40, 25, 10); hex(32, 38, 10); }),
+'Portal': icon('#831843', '#3b0764', (c) => { c.strokeStyle = '#f472b6'; c.lineWidth = 3; c.beginPath(); c.arc(32, 32, 16, 0, Math.PI * 2); c.stroke(); c.strokeStyle = '#fbcfe8'; c.lineWidth = 1.5; c.beginPath(); c.arc(32, 32, 10, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(32, 10); c.lineTo(32, 54); c.moveTo(10, 32); c.lineTo(54, 32); c.stroke(); }),
+'Time machine': icon('#e2e8f0', '#64748b', (c) => { c.fillStyle = '#ffffff'; c.strokeStyle = '#0f172a'; c.lineWidth = 2; c.beginPath(); c.moveTo(16, 48); c.lineTo(14, 16); c.lineTo(24, 30); c.lineTo(32, 12); c.lineTo(40, 30); c.lineTo(50, 16); c.lineTo(48, 48); c.closePath(); c.fill(); c.stroke(); }),
+'Antimatter condenser': icon('#09090b', '#18181b', (c) => { c.strokeStyle = '#fff'; c.lineWidth = 2; for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4; c.beginPath(); c.moveTo(32, 32); c.lineTo(32 + Math.cos(a) * 22, 32 + Math.sin(a) * 22); c.stroke(); } c.fillStyle = '#000'; c.beginPath(); c.arc(32, 32, 10, 0, Math.PI * 2); c.fill(); c.stroke(); }),
+'Prism': icon('#f59e0b', '#78350f', (c) => { c.fillStyle = '#fef9c3'; for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6; c.beginPath(); c.moveTo(32, 32); c.lineTo(32 + Math.cos(a - 0.1) * 24, 32 + Math.sin(a - 0.1) * 24); c.lineTo(32 + Math.cos(a + 0.1) * 24, 32 + Math.sin(a + 0.1) * 24); c.closePath(); c.fill(); } c.fillStyle = '#fff'; c.beginPath(); c.arc(32, 32, 9, 0, Math.PI * 2); c.fill(); }),
+'Chancemaker': icon('#991b1b', '#450a0a', (c) => { c.fillStyle = '#ef4444'; c.strokeStyle = '#fecaca'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(32, 10); c.quadraticCurveTo(48, 28, 40, 48); c.quadraticCurveTo(32, 54, 24, 48); c.quadraticCurveTo(16, 28, 32, 10); c.fill(); c.stroke(); c.fillStyle = '#fef2f2'; c.beginPath(); c.ellipse(27, 36, 2, 4, 0, 0, Math.PI * 2); c.fill(); c.beginPath(); c.ellipse(37, 36, 2, 4, 0, 0, Math.PI * 2); c.fill(); }),
+'Fractal engine': icon('#475569', '#0f172a', (c) => { c.fillStyle = '#cbd5e1'; c.strokeStyle = '#020617'; c.lineWidth = 1.5; c.beginPath(); for (let i = 0; i < 16; i++) { const a = (i * Math.PI * 2) / 16; const r = i % 2 === 0 ? 22 : 14; const x = 32 + Math.cos(a) * r, y = 32 + Math.sin(a) * r; if (i === 0) c.moveTo(x, y); else c.lineTo(x, y); } c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#0f172a'; c.beginPath(); c.arc(32, 32, 5, 0, Math.PI * 2); c.fill(); }),
+'Javascript console': icon('#cbd5e1', '#334155', (c) => { c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.moveTo(20, 14); c.lineTo(24, 38); c.lineTo(32, 50); c.lineTo(40, 38); c.lineTo(44, 14); c.stroke(); c.beginPath(); c.moveTo(24, 26); c.lineTo(32, 34); c.lineTo(40, 26); c.stroke(); }),
+'Idleverse': icon('#ca8a04', '#422006', (c) => { c.strokeStyle = '#fef08a'; c.lineWidth = 3; c.beginPath(); c.moveTo(22, 14); c.lineTo(22, 34); c.quadraticCurveTo(22, 42, 32, 42); c.quadraticCurveTo(42, 42, 42, 34); c.lineTo(42, 14); c.stroke(); c.beginPath(); c.moveTo(32, 42); c.lineTo(32, 54); c.stroke(); }),
+'Cortex baker': icon('#0284c7', '#0c4a6e', (c) => { c.fillStyle = '#f8fafc'; c.strokeStyle = '#0f172a'; c.lineWidth = 2; c.beginPath(); c.moveTo(12, 32); c.quadraticCurveTo(32, 14, 52, 32); c.quadraticCurveTo(32, 50, 12, 32); c.fill(); c.stroke(); c.fillStyle = '#020617'; c.beginPath(); c.ellipse(32, 32, 4, 10, 0, 0, Math.PI * 2); c.fill(); }),
+'You': icon('#f8fafc', '#1e293b', (c) => { c.fillStyle = '#fff'; c.strokeStyle = '#020617'; c.lineWidth = 2; c.beginPath(); c.moveTo(22, 38); c.quadraticCurveTo(18, 16, 26, 10); c.lineTo(28, 22); c.lineTo(36, 22); c.lineTo(38, 10); c.quadraticCurveTo(46, 16, 42, 38); c.quadraticCurveTo(32, 48, 22, 38); c.fill(); c.stroke(); c.fillStyle = '#020617'; c.beginPath(); c.ellipse(27, 32, 3, 4.5, -0.1, 0, Math.PI * 2); c.fill(); c.beginPath(); c.ellipse(37, 32, 3, 4.5, 0.1, 0, Math.PI * 2); c.fill(); })
 };
 const BUILDING_MAP = {
-"Cursor": ["Nail", "Nails", "Forges sharper strikes against the Knight."],
-"Grandma": ["Elderbug", "Elderbugs", "Offers quiet wisdom from Dirtmouth."],
-"Farm": ["Queen's Gardens", "Queen's Gardens", "Cultivates thorny blooms and White Lady spores."],
-"Mine": ["Crystal Peak", "Crystal Peaks", "Excavates humming pink crystals from the heights."],
-"Factory": ["Soul Sanctum", "Soul Sanctums", "Distills pure Soul energy in arcane vessels."],
-"Bank": ["Sly's Geo Vault", "Sly's Geo Vaults", "Hoards gleaming Geo beneath Dirtmouth."],
-"Temple": ["Abyss Shrine", "Abyss Shrines", "Channels ancient Void from beneath the world."],
-"Wizard tower": ["Snail Shaman", "Snail Shamans", "Weaves swirling Soul spells in overgrown mounds."],
-"Shipment": ["Stag Station", "Stag Stations", "Rings the station bell to summon the Last Stag."],
-"Alchemy lab": ["Hive Honeyworks", "Hive Honeyworks", "Synthesizes golden Hiveblood inside the Kingdom."],
-"Portal": ["Dream Nail Rift", "Dream Nail Rifts", "Cuts open the veil into the Dream Realm."],
-"Time machine": ["White Palace", "White Palaces", "Pulls Pale King relics out of vanished memory."],
-"Antimatter condenser": ["Void Heart", "Void Hearts", "Unifies the Void under the bearer's will."],
-"Prism": ["Radiance Beacon", "Radiance Beacons", "Refracts blinding light from the forgotten sun."],
-"Chancemaker": ["Grimm Troupe", "Grimm Troupes", "Harvests scarlet nightmare flames across kingdoms."],
-"Fractal engine": ["Path of Pain", "Paths of Pain", "Spinning buzzsaws forged in endless recursion."],
-"Javascript console": ["Pale King's Seal", "Pale King's Seals", "Rewrites Hallownest's eternal laws directly."],
-"Idleverse": ["Godhome Pantheon", "Godhome Pantheons", "Attunes to gods across parallel dream realms."],
-"Cortex baker": ["Wyrm's Foresight", "Wyrm's Foresights", "Dreams entire kingdoms into existence."],
-"You": ["The Hollow Knight", "The Hollow Knights", "Sealed within the Black Egg to contain the light."]
+'Cursor': ['Nail', 'Nails', 'Forges sharper strikes against the Knight.'],
+'Grandma': ['Elderbug', 'Elderbugs', 'Offers quiet wisdom from Dirtmouth.'],
+'Farm': ['Queens Gardens', 'Queens Gardens', 'Cultivates thorny blooms and White Lady spores.'],
+'Mine': ['Crystal Peak', 'Crystal Peaks', 'Excavates humming pink crystals from the heights.'],
+'Factory': ['Soul Sanctum', 'Soul Sanctums', 'Distills pure Soul energy in arcane vessels.'],
+'Bank': ['Sly Geo Vault', 'Sly Geo Vaults', 'Hoards gleaming Geo beneath Dirtmouth.'],
+'Temple': ['Abyss Shrine', 'Abyss Shrines', 'Channels ancient Void from beneath the world.'],
+'Wizard tower': ['Snail Shaman', 'Snail Shamans', 'Weaves swirling Soul spells in overgrown mounds.'],
+'Shipment': ['Stag Station', 'Stag Stations', 'Rings the station bell to summon the Last Stag.'],
+'Alchemy lab': ['Hive Honeyworks', 'Hive Honeyworks', 'Synthesizes golden Hiveblood inside the Kingdom.'],
+'Portal': ['Dream Nail Rift', 'Dream Nail Rifts', 'Cuts open the veil into the Dream Realm.'],
+'Time machine': ['White Palace', 'White Palaces', 'Pulls Pale King relics out of vanished memory.'],
+'Antimatter condenser': ['Void Heart', 'Void Hearts', 'Unifies the Void under the bearers will.'],
+'Prism': ['Radiance Beacon', 'Radiance Beacons', 'Refracts blinding light from the forgotten sun.'],
+'Chancemaker': ['Grimm Troupe', 'Grimm Troupes', 'Harvests scarlet nightmare flames across kingdoms.'],
+'Fractal engine': ['Path of Pain', 'Paths of Pain', 'Spinning buzzsaws forged in endless recursion.'],
+'Javascript console': ['Pale King Seal', 'Pale King Seals', 'Rewrites Hallownest eternal laws directly.'],
+'Idleverse': ['Godhome Pantheon', 'Godhome Pantheons', 'Attunes to gods across parallel dream realms.'],
+'Cortex baker': ['Wyrm Foresight', 'Wyrm Foresights', 'Dreams entire kingdoms into existence.'],
+'You': ['The Hollow Knight', 'The Hollow Knights', 'Sealed within the Black Egg to contain the light.']
 };
 const UPGRADE_RENAMES = {
-"Reinforced index finger": ["Sharpened Nail", "The Nailsmith has honed your blade."],
-"Carpal tunnel prevention cream": ["Channeled Nail", "Pale Ore strengthens your strike."],
-"Ambidextrous": ["Coiled Nail", "Intricate coils hum with Soul."],
-"Thousand fingers": ["Pure Nail", "The ultimate form of the Nail."],
-"Million fingers": ["Nailmaster's Glory", "Sheo, Oro, and Mato approve."],
-"Forwards from grandma": ["Elderbug's Tales", "Stories of Hallownest before the infection."],
-"Steel-plated rolling pins": ["Dirtmouth Bench", "Rest here to map your surroundings."],
-"Lubricated dentures": ["Delicate Flower", "Fragile, radiant, and carried from Grey Mourner."]
+'Reinforced index finger': ['Sharpened Nail', 'The Nailsmith has honed your blade.'],
+'Carpal tunnel prevention cream': ['Channeled Nail', 'Pale Ore strengthens your strike.'],
+'Ambidextrous': ['Coiled Nail', 'Intricate coils hum with Soul.'],
+'Thousand fingers': ['Pure Nail', 'The ultimate form of the Nail.'],
+'Million fingers': ['Nailmaster Glory', 'Sheo, Oro, and Mato approve.'],
+'Forwards from grandma': ['Elderbug Tales', 'Stories of Hallownest before the infection.'],
+'Steel-plated rolling pins': ['Dirtmouth Bench', 'Rest here to map your surroundings.'],
+'Lubricated dentures': ['Delicate Flower', 'Fragile, radiant, and carried from Grey Mourner.']
 };
 let audioCtx = null;
 const getCtx = () => {
@@ -344,7 +344,7 @@ applySkin();
 setInterval(applySkin, 1000);
 if (Game.BuildStore) Game.BuildStore();
 if (Game.RebuildUpgrades) Game.RebuildUpgrades();
-Game.Notify('Hallownest Skin Pack v3.8', 'Buildings, Icons, Lore & SFX loaded!', [16, 5]);
+Game.Notify('Hallownest Skin Pack v3.9', 'Buildings, Icons, Lore and SFX loaded!', [16, 5]);
 }
 };
 if (typeof Game !== 'undefined' && Game.ready) {
